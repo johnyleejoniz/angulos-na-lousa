@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ângulos na lousa</title>
+<meta name="claude:search" content="App de estudo de matemática em português sobre ângulos para o ensino fundamental. O aluno gira um transferidor interativo, lê nove lições com figuras que se mexem, resolve exercícios com dicas e solução passo a passo, joga um desafio de 60 segundos, faz testes e uma prova final com nota de 0 a 10 e vê o boletim. Visual de lousa com azul, vermelho e amarelo. Também: quiz de geometria, simulado de ângulos.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@700&family=Nunito:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#11142b);--card:light-dark(#eef1ff,#1d2247);--ink:light-dark(#171a35,#f1f2ff);--soft:light-dark(#50557a,#b4b9de);--line:light-dark(#c3caf0,#3b4379);--b:light-dark(#1f3fd0,#94a8ff);--r:light-dark(#d3172f,#ff8190);--field:light-dark(#1f3fd0,#1b2f96);--y:#ffdd3c;--ok:light-dark(#0b7043,#6fdca6);--okbg:light-dark(#dff6ea,#143a2c);--nobg:light-dark(#ffe6e9,#45202c);--btn:#1f3fd0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Kalam,"Comic Sans MS",cursive;line-height:1.12;margin:0 0 .5em;text-wrap:balance}
+h1{font-size:clamp(34px,5.5vw,52px)}h2{font-size:30px}h3{font-size:22px}
+p{margin:0 0 1em;max-width:66ch}a{color:var(--b)}
+header,.band{padding-inline:max(5vw,16px)}header>*,.band>*{max-width:1140px;margin-inline:auto}
+header{background:var(--field);color:#fff}
+header div{display:flex;flex-wrap:wrap;align-items:center;gap:0 22px;padding-block:8px}
+header a{color:#fff;text-decoration:none;font-weight:800;min-height:44px;display:flex;align-items:center}
+header a:first-child{font:700 23px Kalam,cursive;margin-right:auto}
+header a[aria-current]{text-decoration:underline;text-decoration-color:var(--y);text-decoration-thickness:4px;text-underline-offset:7px}
+.band{padding-block:clamp(28px,4vw,52px)}
+.tint{background:var(--card)}
+.hero{background:var(--field);color:#fff;padding-top:12px}
+.hero>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 48px;align-items:center}
+.hero svg{display:block;width:100%;max-width:440px;margin:auto}
+.read{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;font:700 30px Kalam,cursive;color:var(--y)}.read b{font-size:58px;line-height:1.1;min-width:2.3em}
+#ht{min-height:3.1em}
+button,.btn{font:800 17px Nunito,sans-serif;min-height:48px;padding:10px 22px;border-radius:12px;border:2px solid var(--btn);background:var(--btn);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+button:active,.btn:active{transform:scale(.97)}
+button.alt,.btn.alt{background:transparent;color:var(--b);border-color:var(--b)}
+.hero .btn,.hero button{background:var(--y);border-color:var(--y);color:#171a35}.hero .alt{background:transparent;color:#fff;border-color:#fff}
+:focus-visible{outline:3px solid var(--r);outline-offset:3px}.hero :focus-visible,header :focus-visible{outline-color:var(--y)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+input{font:800 20px Nunito,sans-serif;min-height:48px;border:2px solid var(--b);border-radius:12px;padding:8px 14px;background:var(--bg);color:var(--ink)}
+input[type=range]{width:100%;padding:0;border:0;min-height:44px;background:none;accent-color:var(--b)}.hero input[type=range]{accent-color:var(--y)}
+#num{width:150px}input.gm,.mini input.gm{width:72px}.par{display:inline-flex;align-items:center;gap:8px}
+.path{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.path a{display:block;height:100%;background:var(--card);border-radius:18px;padding:16px 20px;color:inherit;text-decoration:none}
+.path a:hover{box-shadow:inset 0 0 0 3px var(--b)}.path svg{display:block;height:120px;width:100%;margin-bottom:8px}.path h3{margin:0 0 4px}.path p{margin:0 0 8px;font-size:16px}.path small{font-size:15px;font-weight:800;color:var(--b);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.path .stars,.stars{display:inline-block;width:66px;height:22px;margin:0}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px}
+.lesson{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 48px;align-items:center;padding-block:26px;border-top:2px dashed var(--line)}
+.lesson:first-of-type{border:0}.lesson svg{display:block;width:100%;max-width:440px;margin:auto}
+.lab{background:var(--card);border-radius:18px;padding:16px 20px;text-align:center}.lab label{font-weight:800;display:block}.lab output{display:block;font:700 22px/1.4 Kalam,cursive;color:var(--r);min-height:1.4em}
+.kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:12px 0 0;text-align:center}.kinds svg{width:100%;max-height:150px}.kinds b{display:block;font:700 22px Kalam,cursive;color:var(--b)}
+.calc{font:700 21px/1.6 Kalam,cursive;color:var(--r);list-style:none;padding:0;margin:0 0 1em}
+.passos{padding-left:1.4em;margin:0 0 1em}.passos li{margin-bottom:6px;padding-left:4px}.passos li::marker{font:700 20px Kalam,cursive;color:var(--r)}.lab>div>svg{display:block;width:100%;max-width:400px;margin:auto}.mini{text-align:left}.mini input{width:150px}.mini .opts{margin:0}.mini button:disabled{opacity:.6}.mini .fb{background:var(--bg)}.mini .fb.y b:first-child{color:var(--ok)}.mini .fb.n b:first-child{color:var(--r)}
+.tip{background:var(--y);color:#171a35;border-radius:14px;padding:14px 18px;max-width:none;margin:8px 0 20px}
+.band>.work{max-width:780px}.work>svg,.prot{display:block;width:100%;max-width:430px;margin:6px auto 14px}.q{font-size:21px;font-weight:600;max-width:none}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.opts button{background:var(--bg);color:var(--ink);border-color:var(--line)}.opts button[aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:#fff}
+.fb{border-radius:14px;padding:16px 20px;margin:18px 0}.fb.y{background:var(--okbg)}.fb.n{background:var(--nobg)}.fb ol{margin:6px 0 0;padding-left:1.3em}.fb b:first-child{font:700 21px Kalam,cursive}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px}.dots button{width:44px;min-height:44px;padding:0;background:transparent;color:var(--ink);border-color:var(--line);font-size:16px}.dots .has{background:var(--card);border-color:var(--b)}.dots [aria-current]{background:var(--y);color:#171a35;border-color:var(--y)}
+.prog{height:12px;background:var(--card);border-radius:9px;overflow:hidden;margin-bottom:20px}.prog i{display:block;height:100%;background:var(--r)}
+.grade{font:700 clamp(90px,17vw,150px)/1 Kalam,cursive;color:var(--y)}
+.bar{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 44px;gap:12px;align-items:center;margin-bottom:10px}.bar .prog{margin:0}.bar .prog i{background:var(--b)}
+details{border-top:2px dashed var(--line);padding:6px 0}summary{cursor:pointer;min-height:44px;padding:9px 0;font-weight:600}summary b{margin-right:8px}.y0{color:var(--ok)}.n0{color:var(--r)}details svg{max-width:340px;width:100%;display:block}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:11px 8px;border-bottom:2px dashed var(--line)}td:last-child,th:last-child{text-align:right;font-weight:800}
+.game{text-align:center}.score{display:flex;justify-content:space-between;font:700 26px Kalam,cursive}.game .opts button{min-height:62px;font-size:20px}.flash-y{background:var(--okbg)}.flash-n{background:var(--nobg)}#gf{border-radius:18px;margin-bottom:14px}#gf svg{width:100%;max-width:420px;display:block;margin:auto}#gm{min-height:1.6em;font-weight:800;margin:0 auto 8px}
+.conf{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:9}.conf i{position:absolute;top:-20px;width:11px;height:18px;animation:cai 2.4s ease-in forwards}
+@keyframes cai{to{transform:translateY(110vh) rotate(720deg)}}
+footer{color:var(--soft);font-size:15px;padding:24px max(5vw,16px) 36px}footer p{max-width:1140px;margin:auto}
+svg text{font:800 16px Nunito,sans-serif;fill:currentColor}svg .h{cursor:grab;touch-action:none}
+@media(max-width:640px){.hero>div,.lesson,.duo{grid-template-columns:minmax(0,1fr)}.hero svg{max-width:310px}.path{grid-template-columns:minmax(0,1fr)}.kinds{grid-template-columns:repeat(2,minmax(0,1fr))}.path svg{height:100px}.path .stars{height:22px}header div{gap:0 18px}header a{font-size:16px}header a:first-child{width:100%}.opts button{padding:10px}}
+@media(prefers-reduced-motion:reduce){.conf{display:none}button:active{transform:none}}
+</style></head><body>
+<header><div><a href="#inicio">Ângulos na lousa</a><a href="#inicio" data-n="inicio">Lições</a><a href="#desafio" data-n="desafio">Desafio</a><a href="#prova" data-n="prova">Prova final</a><a href="#boletim" data-n="boletim">Boletim</a></div></header>
+<main id="app"></main>
+<footer><p>Baseado na videoaula de ângulos do prof. Sandro Curió. <a href="https://youtu.be/BTgdAgDLcxI">Ver a aula no YouTube</a></p></footer>
+<script>
+{
+const $=s=>document.querySelector(s),app=$('#app');
+const ri=(a,b,s=1)=>a+s*Math.floor(Math.random()*(Math.floor((b-a)/s)+1)),pk=a=>a[ri(0,a.length-1)];
+const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=ri(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const hat=(a,v,b)=>(a+v+'̂'+b).normalize('NFC'),X='<i>x</i>',mil=n=>n.toLocaleString('pt-BR');
+/* ---------- figuras ---------- */
+const pt=(c,r,d)=>[c[0]+r*Math.cos(d*Math.PI/180),c[1]-r*Math.sin(d*Math.PI/180)].map(n=>+n.toFixed(1));
+const arc=(c,r,a,b)=>{if(b-a>=360)b=a+359.9;const p=pt(c,r,a),q=pt(c,r,b);return`M${p}A${r} ${r} 0 ${b-a>180?1:0} 0 ${q}`};
+const txt=(p,t,col='currentColor')=>`<text x="${p[0]}" y="${p[1]+5}" text-anchor="middle" style="fill:${col}">${t}</text>`;
+// rays: [grau, letra]   arcs: [de, até, rótulo]
+function fig({c=[160,168],R=128,rays,arcs=[],v='',sq=null,h=200}){
+  let s=`<svg viewBox="0 0 320 ${h}" role="img" aria-label="Figura do ângulo">`;
+  arcs.forEach(([a,b,t],i)=>{const r=36+i%2*9,w=b-a;
+    s+=`<path d="${arc(c,r,a,b)}L${c}Z" fill="var(--r)" opacity=".16"/><path d="${arc(c,r,a,b)}" fill="none" stroke="var(--r)" stroke-width="3"/>`;
+    if(t)s+=txt(pt(c,Math.min(106,Math.max(r+24,(t.length>3?24:15)/Math.sin(Math.max(1,Math.min(w/2,90))*Math.PI/180))),(a+b)/2),t,'var(--r)')});
+  if(sq!=null)s+=`<path d="M${pt(c,16,sq)}L${pt(c,22.6,sq+45)}L${pt(c,16,sq+90)}" fill="none" stroke="var(--r)" stroke-width="3"/>`;
+  rays.forEach(([d,t])=>{s+=`<path d="M${c}L${pt(c,R,d)}" stroke="var(--b)" stroke-width="4" stroke-linecap="round"/>`;if(t)s+=txt(pt(c,R+15,d),t)});
+  return s+`<circle cx="${c[0]}" cy="${c[1]}" r="5" fill="var(--b)"/>${v?txt([c[0]-2,c[1]+19],v):''}</svg>`}
+const reto=(ds,ls)=>{const a=[0,...ds,90];return fig({c:[95,168],R:135,rays:a.map((d,i)=>[d,i==0?'C':i==a.length-1?'A':ds.length==1?'B':'']),arcs:ls.map((l,i)=>[a[i],a[i+1],l]),v:'O'})};
+const raso=(ds,ls)=>{const a=[0,...ds,180];return fig({rays:a.map((d,i)=>[d,i==0?'C':i==a.length-1?'A':ds.length==1?'B':'']),arcs:ls.map((l,i)=>[a[i],a[i+1],l]),v:'O'})};
+const cruz=(n,r,t='',l='',b='')=>{const k=-n/2;return fig({c:[160,105],R:95,h:210,rays:[k,k+n,k+180,k+180+n].map(d=>[d,'']),arcs:[[k,k+n,r],[k+n,k+180,t],[k+180,k+180+n,l],[k+180+n,k+360,b]].filter(a=>a[2])})};
+const volta=(a,b)=>fig({c:[160,105],R:92,h:210,rays:[[0,''],[a,''],[a+b,'']],arcs:[[0,a,a+'°'],[a,a+b,b+'°'],[a+b,360,'x']]});
+function relogio(H,M=0){const c=[160,105];let s=`<svg viewBox="0 0 320 210" role="img" aria-label="Relógio com ponteiros"><circle cx="160" cy="105" r="98" fill="none" stroke="var(--b)" stroke-width="4"/>`;
+  for(let i=1;i<=12;i++)s+=txt(pt(c,80,90-i*30),i);
+  return s+`<path d="M${c}L${pt(c,44,90-H*30-M/2)}" stroke="var(--r)" stroke-width="7" stroke-linecap="round"/><path d="M${c}L${pt(c,64,90-M*6)}" stroke="var(--b)" stroke-width="4" stroke-linecap="round"/><circle cx="160" cy="105" r="6" fill="var(--b)"/></svg>`}
+function transf(v,full,cls=''){const c=[170,170],m=full?360:180;let s=`<svg class="${cls}" viewBox="0 0 340 ${full?340:206}" role="img" aria-label="Transferidor"><path d="${arc(c,125,0,m)}" fill="none" stroke="currentColor" stroke-width="3"/>`;
+  for(let d=0;d<=m-(full?10:0);d+=full?10:5)s+=`<path d="M${pt(c,125,d)}L${pt(c,d%30?d%10?119:115:109,d)}" stroke="currentColor" stroke-width="${d%30?1.5:3}"/>`+(d%30?'':txt(pt(c,145,d),d+'°'));
+  return s+`<g class="mv">${ponteiro(v,full)}</g></svg>`}
+function ponteiro(v,full){const c=[170,170],k=full?'var(--y)':'var(--r)',e=pt(c,104,v);
+  return (v>0?(v>=360?`<circle cx="170" cy="170" r="46" fill="${k}" opacity=".35"/>`:`<path d="${arc(c,46,0,v)}L170 170Z" fill="${k}" opacity=".35"/>`)+`<path d="${arc(c,46,0,v)}" fill="none" stroke="${k}" stroke-width="4"/>`:'')+
+  `<path d="M170 170H274" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M170 170L${e}" stroke="${k}" stroke-width="6" stroke-linecap="round"/><circle cx="170" cy="170" r="7" fill="currentColor"/><circle class="h" cx="${e[0]}" cy="${e[1]}" r="26" fill="transparent"/><circle cx="${e[0]}" cy="${e[1]}" r="11" fill="${k}" style="pointer-events:none"/>`}
+// arrastar a semirreta ou usar o controle deslizante
+function girar(box,v,full,cb){const sv=box.querySelector('svg'),r=box.querySelector('input');let on=false;
+  // o alvo do arrasto fica fixo no DOM: só mudam os atributos da parte móvel
+  const g=sv.querySelector('.mv');const set=n=>{v=n;r.value=n;g.innerHTML=ponteiro(n,full);cb(n)};
+  sv.addEventListener('pointerdown',e=>{if(e.target.closest('.h')){on=true;sv.setPointerCapture(e.pointerId);e.preventDefault()}});
+  sv.addEventListener('touchmove',e=>{if(on)e.preventDefault()},{passive:false});
+  sv.addEventListener('pointermove',e=>{if(!on)return;const b=sv.getBoundingClientRect(),k=340/b.width;let d=Math.round(Math.atan2(170-(e.clientY-b.top)*k,(e.clientX-b.left)*k-170)*180/Math.PI);if(d<0)d+=360;
+    if(!full&&d>180)d=d>270?0:180;if(full&&d>=357&&v>180)d=360;if(full)for(const q of[90,180,270])if(Math.abs(d-q)<3)d=q;set(d%361)});
+  for(const n of['pointerup','pointercancel'])sv.addEventListener(n,()=>on=false);
+  r.addEventListener('input',()=>set(+r.value))}
+const estrelas=n=>`<svg class="stars" viewBox="0 0 66 22" role="img" aria-label="${n} de 3 estrelas">${[0,1,2].map(i=>`<path transform="translate(${i*22})" d="M11 1.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L11 16.2l-5.7 3.1 1.2-6.4L1.8 8.5l6.4-.8z" fill="${i<n?'var(--y)':'none'}" stroke="${i<n?'#b98f00':'var(--b)'}" stroke-width="1.6" stroke-linejoin="round"/>`).join('')}</svg>`;
+const nEst=g=>g==null?0:g>=9?3:g>=7?2:g>=5?1:0;
+const tipo=d=>d==0?['Nulo','As duas semirretas estão uma em cima da outra.']:d<90?['Agudo','É menor que 90°. Bem fechadinho.']:d==90?['Reto','Mede exatamente 90° e forma um L.']:d<180?['Obtuso','É maior que 90° e menor que 180°.']:d==180?['Raso','Mede 180°: meia volta, uma linha reta.']:d<360?['Côncavo','Extra: passou de meia volta, mas ainda não deu a volta toda.']:['Volta inteira','Mede 360°: deu a volta completa.'];
+/* ---------- figuras que o aluno mexe nas lições ---------- */
+const LAB={
+ nome:{l:'Abra e feche o ângulo AÔB',a:10,b:175,v:50,f:d=>[fig({rays:[[0,'B'],[d,'A']],arcs:[[0,d,d+'°']],v:'O'}),`AÔB = ${d}°`]},
+ comp:{l:'Mova a semirreta OB',a:20,b:70,v:62,f:d=>[reto([d],[d+'°',90-d+'°']),`${d}° + ${90-d}° = 90°`]},
+ supl:{l:'Mova a semirreta OB',a:20,b:160,v:50,f:d=>[raso([d],[d+'°',180-d+'°']),`${d}° + ${180-d}° = 180°`]},
+ opv:{l:'Abra e feche as retas',a:30,b:130,v:40,f:d=>[cruz(d,d+'°',180-d+'°',d+'°',180-d+'°'),`${d}° = ${d}°  e  ${d}° + ${180-d}° = 180°`]},
+ conv:{l:'Mude os graus',a:1,b:10,v:2,f:n=>[escada([n+'°',60*n+'′',mil(3600*n)+'″']),`${n} × 60 = ${60*n}′   e   ${60*n} × 60 = ${mil(3600*n)}″`]},
+ cs:{l:'Mude o ângulo',a:10,b:170,v:40,f:d=>[fig({rays:[[0,''],[d,''],[180,'']],arcs:[[0,d,d+'°'],[d,180,180-d+'°']]}),`Complemento: ${d<=90?`90° − ${d}° = ${90-d}°`:'não tem'}. Suplemento: 180° − ${d}° = ${180-d}°`]},
+ hora:{l:'Mude a hora',a:0,b:23,v:8,f:n=>{const H=Math.floor(n/2),M=n%2*30,x=Math.abs(30*H+M/2-6*M),a=Math.min(x,360-x);return[relogio(H,M),`${H||12}h${M||'00'}: ${a}° entre os ponteiros`]}}};
+const lab=k=>`<div class="lab" data-lab="${k}"><div>${LAB[k].f(LAB[k].v)[0]}</div><output>${LAB[k].f(LAB[k].v)[1]}</output><label for="lab-${k}">${LAB[k].l}</label><input id="lab-${k}" type="range" min="${LAB[k].a}" max="${LAB[k].b}" value="${LAB[k].v}"></div>`;
+app.addEventListener('input',e=>{const b=e.target.closest('[data-lab]');if(!b)return;const[f,t]=LAB[b.dataset.lab].f(+e.target.value);b.firstElementChild.innerHTML=f;b.querySelector('output').textContent=t});
+/* ---------- questões: cada função sorteia números novos ---------- */
+const mc=(q,a,o,hint,steps,f='')=>({k:'mc',q,a:String(a),o:sh([...new Set([a,...o].map(String))]),hint,steps,f});
+const nu=(q,a,hint,steps,f='',u='°')=>({k:'num',q,a,u,hint,steps,f});
+// resposta em graus e minutos: guardada como "graus|minutos"
+const dm=t=>`${Math.floor(t/60)}°${String(t%60).padStart(2,'0')}′`,gm=(q,t,hint,steps)=>({k:'gm',q,a:Math.floor(t/60)+'|'+t%60,u:'',hint,steps,f:''});
+const par=()=>pk([['A','B'],['C','D'],['P','Q'],['M','N'],['R','S']]);
+const figN=(a,b)=>{const d=ri(35,130);return fig({rays:[[0,b],[d,a]],arcs:[[0,d,'']],v:'O'})};
+const G=[
+[()=>{const[a,b]=par();return mc(`Qual é o vértice do ângulo ${hat(a,'O',b)}?`,'O',[a,b,a+b],'O vértice é o ponto onde as duas semirretas se encontram.',['As duas semirretas saem do mesmo ponto.','Esse ponto é o O, então O é o vértice. Ele fica sempre no meio do nome.'],figN(a,b))},
+ ()=>{const[a,b]=par();return mc('Qual é o nome correto deste ângulo?',hat(a,'O',b),[hat('O',a,b),hat(a,b,'O'),a+b],'A letra do vértice fica no meio e leva o acento circunflexo.',['O vértice é O, então O vai no meio.',`As pontas são ${a} e ${b}: o nome é ${hat(a,'O',b)}.`],figN(a,b))},
+ ()=>{const[a,b]=par();return mc(`Quais semirretas formam o ângulo ${hat(a,'O',b)}?`,`O${a} e O${b}`,[`${a}${b} e ${b}${a}`,`O${a} e ${a}${b}`,`Só O${b}`],'As semirretas começam no vértice.',['O vértice é O: as duas semirretas nascem nele.',`Uma passa por ${a} e a outra por ${b}: O${a} e O${b}.`],figN(a,b))},
+ ()=>mc('O que é um ângulo?','A região entre duas semirretas de mesma origem',['O comprimento de uma reta','Um ponto qualquer do papel','A distância entre duas cidades'],'Pense na abertura entre as duas linhas.',['Duas semirretas saem do mesmo ponto.','A região entre elas é o ângulo.']),
+ ()=>mc('Se eu desenhar as semirretas de um ângulo mais compridas, o que acontece com a medida dele?','Continua igual',['Aumenta','Diminui','Dobra'],'O ângulo mede a abertura, não o tamanho do risco.',['O ângulo depende só da abertura.','Riscos maiores não mudam a abertura: a medida continua igual.']),
+ ()=>{const a=ri(35,60),b=ri(95,130);return nu('As semirretas OA, OB e OC formam quantos ângulos diferentes? Conte também o ângulo maior, que junta os outros dois.',3,'Conte os pequenos e depois o grande.',['Pequenos: AÔB e BÔC.','Grande: AÔC.','Total: 3 ângulos.'],fig({rays:[[0,'C'],[a,'B'],[b,'A']],v:'O'}),'')},
+ ()=>{const[a,b]=par(),v=pk(['V','T','E']);return mc(`No nome ${hat(a,v,b)}, qual letra é o vértice?`,v,[a,b,'Nenhuma'],'Olhe para a letra do meio.',['O vértice é sempre a letra do meio, com o acento circunflexo.',`Aqui, a letra do meio é ${v}.`])},
+ ()=>mc('Qual instrumento usamos para medir ângulos?','Transferidor',['Termômetro','Balança','Cronômetro'],'Ele parece uma meia-lua com números de 0 a 180.',['O transferidor tem marcas em graus, de 0° a 180°.'])],
+[()=>{const t=pk(['Agudo','Reto','Obtuso','Raso']),d=t=='Agudo'?ri(25,65):t=='Reto'?90:t=='Obtuso'?ri(112,155):180;return mc('Como se chama este ângulo?',t,['Agudo','Reto','Obtuso','Raso'],'Compare com o L, que mede 90°.',[tipo(d)[1],`Por isso ele é ${t.toLowerCase()}.`],fig({rays:[[0,''],[d,'']],arcs:d==90?[]:[[0,d,'']],sq:d==90?0:null}))},
+ ()=>{const d=pk([ri(5,85),ri(95,175),89,91,179,90,180]),t=tipo(d)[0];return mc(`Um ângulo de ${d}° é…`,t,['Agudo','Reto','Obtuso','Raso'],'Compare o número com 90° e com 180°.',[d<90?`${d}° é menor que 90°.`:d==90?'90° é exatamente o ângulo reto.':d<180?`${d}° é maior que 90° e menor que 180°.`:'180° é exatamente meia volta.',`Então é ${t.toLowerCase()}.`])},
+ ()=>{const a=ri(10,80),o=ri(100,170),t=pk(['agudo','obtuso']);return mc(`Qual destas medidas é de um ângulo ${t}?`,(t=='agudo'?a:o)+'°',[a+'°',o+'°','90°','180°'],t=='agudo'?'Agudo é menor que 90°.':'Obtuso fica entre 90° e 180°.',['90° é reto e 180° é raso.',`${a}° é agudo e ${o}° é obtuso.`])},
+ ()=>{const[n,v,e]=pk([['reto',90,'Forma um L.'],['raso',180,'É meia volta.'],['de volta inteira',360,'É o giro completo.'],['nulo',0,'As semirretas ficam uma em cima da outra.']]);return nu(`Quantos graus mede o ângulo ${n}?`,v,e,[e,`O ângulo ${n} mede ${v}°.`])},
+ ()=>{const d=ri(20,160,10);return{k:'build',q:`Gire a semirreta até formar um ângulo de ${d}°.`,a:d,u:'°',hint:'Comece a contar do zero, no lado direito. Cada risco médio vale 10°.',steps:[`Conte a partir do 0° até chegar em ${d}°.`,`Esse é um ângulo ${tipo(d)[0].toLowerCase()}.`],f:''}},
+ ()=>{const d=ri(20,160,10);return nu('Quanto mede o ângulo mostrado no transferidor?',d,'Veja para qual marca a semirreta vermelha aponta. Cada risco médio vale 10°.',['Comece no 0°, do lado direito.',`A semirreta vermelha aponta para ${d}°.`],transf(d,false))},
+ ()=>mc('Qual lista vai do menor para o maior ângulo?','Agudo, reto, obtuso, raso',['Reto, agudo, raso, obtuso','Obtuso, reto, agudo, raso','Raso, obtuso, reto, agudo'],'Pense nas medidas: menos que 90°, 90°, mais que 90°, 180°.',['Agudo: menos de 90°. Reto: 90°.','Obtuso: entre 90° e 180°. Raso: 180°.']),
+ ()=>mc('O que significa o quadradinho desenhado no canto de um ângulo?','O ângulo mede 90°',['O ângulo mede 180°','O ângulo é agudo','O ângulo é nulo'],'Ele aparece no canto de uma folha, que forma um L.',['O quadradinho é o símbolo do ângulo reto.','Ângulo reto mede 90°.'],fig({rays:[[0,''],[90,'']],sq:0}))],
+[()=>{const n=ri(25,65);return nu(`O ângulo AÔC é reto. Quanto vale ${X}?`,90-n,'Os dois pedaços juntos formam 90°.',[`x + ${n}° = 90°`,`x = 90° − ${n}°`,`x = ${90-n}°`],reto([n],[n+'°','x']))},
+ ()=>{const n=ri(8,82);return nu(`Qual é o complemento de ${n}°?`,90-n,'Complemento é o que falta para chegar a 90°.',[`90° − ${n}° = ${90-n}°`])},
+ ()=>{const x=ri(25,38),k=90-2*x;return nu(`O ângulo AÔC é reto. Quanto vale ${X}?`,x,'Some os dois ângulos e iguale a 90°.',[`x + x + ${k}° = 90°`,`2x = 90° − ${k}°`,`2x = ${2*x}°`,`x = ${2*x}° ÷ 2 = ${x}°`],reto([x],['x',`x+${k}°`]))},
+ ()=>{const n=pk([2,4,5]),x=90/(n+1);return nu(`Dois ângulos são complementares. Um mede ${X} e o outro mede ${n}${X}. Quanto vale ${X}?`,x,'Complementares somam 90°. Junte os x.',[`x + ${n}x = 90°`,`${n+1}x = 90°`,`x = 90° ÷ ${n+1} = ${x}°`])},
+ ()=>{const a=ri(15,40);return mc('Qual dupla de ângulos é complementar?',`${a}° e ${90-a}°`,[`${a}° e ${180-a}°`,`${a+5}° e ${95-a}°`,`${a}° e ${80-a}°`],'A soma precisa dar 90°.',[`${a}° + ${90-a}° = 90°`,'As outras duplas não somam 90°.'])},
+ ()=>{const n=ri(15,75,5);return nu(`Uma porta abre até formar um ângulo reto com a parede. Ela já abriu ${n}°. Quantos graus ainda faltam?`,90-n,'Ângulo reto mede 90°.',[`90° − ${n}° = ${90-n}°`])},
+ ()=>{const a=ri(25,33),b=ri(25,33),x=90-a-b;return nu(`O ângulo maior é reto e foi dividido em três partes. Quanto vale ${X}?`,x,'Some as duas partes conhecidas e veja quanto falta para 90°.',[`${a}° + ${b}° = ${a+b}°`,`x = 90° − ${a+b}° = ${x}°`],reto([a,a+b],[a+'°',b+'°','x']))}],
+[()=>{const n=ri(35,145);return nu(`O ângulo AÔC é raso. Quanto vale ${X}?`,180-n,'Os dois pedaços juntos formam 180°.',[`x + ${n}° = 180°`,`x = 180° − ${n}°`,`x = ${180-n}°`],raso([n],[n+'°','x']))},
+ ()=>{const n=ri(15,165);return nu(`Qual é o suplemento de ${n}°?`,180-n,'Suplemento é o que falta para chegar a 180°.',[`180° − ${n}° = ${180-n}°`])},
+ ()=>{const a=pk([2,3]),x=a==2?ri(35,55,5):ri(30,40,5),k=180-(a+1)*x;return nu(`O ângulo AÔC é raso. Quanto vale ${X}?`,x,'Junte os x, some tudo e iguale a 180°.',[`${a}x + ${k}° + x = 180°`,`${a+1}x = 180° − ${k}° = ${180-k}°`,`x = ${180-k}° ÷ ${a+1} = ${x}°`],raso([x],['x',`${a}x+${k}°`]))},
+ ()=>{const x=ri(35,55,5),k=180-3*x;return nu(`O ângulo AÔC é raso. Quanto mede o ângulo AÔB? Cuidado: não é só o valor de ${X}.`,2*x+k,'Ache o x primeiro. Depois troque o x por esse valor em AÔB.',[`2x + ${k}° + x = 180°, então 3x = ${3*x}°`,`x = ${x}°`,`AÔB = 2 × ${x}° + ${k}° = ${2*x+k}°`,`Confira: ${2*x+k}° + ${x}° = 180°`],raso([x],['x',`2x+${k}°`]))},
+ ()=>{const a=ri(40,70,5),b=ri(40,70,5),x=180-a-b;return nu(`O ângulo raso foi dividido em três partes. Quanto vale ${X}?`,x,'As três partes somam 180°.',[`${a}° + ${b}° = ${a+b}°`,`x = 180° − ${a+b}° = ${x}°`],raso([a,a+b],[a+'°',b+'°','x']))},
+ ()=>{const a=ri(80,130,5),b=ri(80,130,5),x=360-a-b;return nu(`Os três ângulos formam uma volta inteira. Quanto vale ${X}?`,x,'A volta inteira mede 360°.',[`${a}° + ${b}° = ${a+b}°`,`x = 360° − ${a+b}° = ${x}°`],volta(a,b))},
+ ()=>{const a=ri(35,80);return mc('Qual dupla de ângulos é suplementar?',`${a}° e ${180-a}°`,[`${a}° e ${100-a}°`,`${a}° e ${170-a}°`,`${a+5}° e ${185-a}°`],'A soma precisa dar 180°.',[`${a}° + ${180-a}° = 180°`,'As outras duplas não somam 180°.'])},
+ ()=>{const n=ri(95,160,5);return nu(`Um notebook abre até ficar totalmente deitado, em 180°. A tela está aberta em ${n}°. Quantos graus faltam?`,180-n,'Compare com o ângulo raso.',[`180° − ${n}° = ${180-n}°`])}],
+[()=>{const n=ri(35,75);return nu(`Duas retas se cruzam. Quanto vale ${X}?`,n,'Os dois ângulos estão um de frente para o outro.',['Eles são opostos pelo vértice.',`Opostos pelo vértice são iguais: x = ${n}°`],cruz(n,n+'°','','x'))},
+ ()=>{const n=ri(40,75);return nu(`Duas retas se cruzam. Quanto vale ${X}?`,180-n,'Aqui eles estão lado a lado. Juntos, formam uma linha reta.',['Lado a lado, os dois formam um ângulo raso.',`x = 180° − ${n}° = ${180-n}°`],cruz(n,n+'°','x'))},
+ ()=>{const x=ri(18,28),k=ri(5,20,5),n=2*x+k;return nu(`Duas retas se cruzam. Quanto vale ${X}?`,x,'Opostos pelo vértice são iguais: monte uma igualdade.',[`2x + ${k}° = ${n}°`,`2x = ${n}° − ${k}° = ${2*x}°`,`x = ${x}°`],cruz(n,n+'°','',`2x+${k}°`))},
+ ()=>{const x=ri(15,25),k=2*x;return nu(`Os ângulos 3${X} e ${X} + ${k}° são opostos pelo vértice. Quanto vale ${X}?`,x,`Escreva 3x = x + ${k}° e junte os x de um lado.`,[`3x = x + ${k}°`,`3x − x = ${k}°, ou seja, 2x = ${k}°`,`x = ${x}°`])},
+ ()=>{const n=ri(35,80);return mc(`Duas retas se cruzam e um dos ângulos mede ${n}°. Quanto medem os outros três?`,`${n}°, ${180-n}° e ${180-n}°`,[`${n}°, ${n}° e ${n}°`,`${90-n}°, ${n}° e ${90-n}°`,`${180-n}°, ${180-n}° e ${180-n}°`],'Um é igual ao conhecido. Os outros dois completam 180°.',[`O de frente é igual: ${n}°.`,`Os do lado: 180° − ${n}° = ${180-n}°.`],cruz(n,n+'°'))},
+ ()=>mc('Ângulos opostos pelo vértice são sempre…','Iguais',['Retos','Complementares','Um o dobro do outro'],'Eles ficam de frente um para o outro quando duas retas se cruzam.',['Duas retas que se cruzam formam dois pares de ângulos opostos.','Em cada par, as medidas são iguais.']),
+ ()=>{const n=ri(25,75);return nu(`Dois ângulos opostos pelo vértice somam ${2*n}°. Quanto mede cada um?`,n,'Eles têm a mesma medida.',['Os dois são iguais, então basta dividir por 2.',`${2*n}° ÷ 2 = ${n}°`])},
+ ()=>{const n=ri(20,70,5);return nu(`Uma tesoura aberta parece duas retas que se cruzam. As lâminas formam ${n}°. Qual é o ângulo entre os cabos, do outro lado?`,n,'As lâminas e os cabos ficam de frente, com o parafuso no meio.',['O parafuso é o vértice.',`Os ângulos são opostos pelo vértice, então o dos cabos também mede ${n}°.`])}],
+[()=>{const h=ri(1,11),p=Math.min(h,12-h);return nu(`Qual é o menor ângulo entre os ponteiros às ${h==1?'1 hora':h+' horas'} em ponto?`,p*30,'Cada espaço entre dois números vale 30°.',[`Pelo lado menor, há ${p} ${p==1?'espaço':'espaços'} entre os ponteiros.`,`${p} × 30° = ${p*30}°`],relogio(h))},
+ ()=>{const n=ri(2,9);return nu(`O ponteiro das horas andou ${n} horas. Quantos graus ele girou?`,30*n,'Em 1 hora, ele gira 30°.',['360° ÷ 12 = 30° por hora',`${n} × 30° = ${30*n}°`])},
+ ()=>{const m=ri(10,50,5);return nu(`O ponteiro dos minutos andou ${m} minutos. Quantos graus ele girou?`,6*m,'Em 5 minutos ele vai de um número ao próximo: 30°.',[`${m} ÷ 5 = ${m/5} espaços`,`${m/5} × 30° = ${6*m}°`])},
+ ()=>{const h=ri(1,11),a=Math.abs(30*h-165);return nu(`Desafio: qual é o menor ângulo entre os ponteiros às ${h}h30?`,a,'Às e meia, o ponteiro das horas está na metade do caminho: andou mais 15°.',['Ponteiro dos minutos no 6: 180° a partir do 12.',`Ponteiro das horas: ${h} × 30° + 15° = ${30*h+15}°`,`Diferença: ${Math.max(180,30*h+15)}° − ${Math.min(180,30*h+15)}° = ${a}°`],relogio(h,30))},
+ ()=>{const h=ri(2,10);return nu(`Quantos graus há entre o número 12 e o número ${h} do relógio, girando no sentido dos ponteiros?`,30*h,'Conte os espaços de 30° a partir do 12.',[`Do 12 até o ${h} são ${h} espaços.`,`${h} × 30° = ${30*h}°`],relogio(h))},
+ ()=>mc('Por que cada hora do relógio vale 30°?','Porque 360° ÷ 12 = 30°',['Porque 180° ÷ 12 = 30°','Porque 1 hora tem 30 minutos','Porque 90° ÷ 12 = 30°'],'A volta inteira tem 360° e o relógio tem 12 partes.',['A volta completa mede 360°.','São 12 partes iguais: 360° ÷ 12 = 30°.']),
+ ()=>nu('Qual é a hora inteira em que os ponteiros formam um ângulo de 180°?',6,'180° é um ângulo raso: os ponteiros ficam em linha reta.',['Cada espaço vale 30°: 180° ÷ 30° = 6 espaços.','O ponteiro dos minutos está no 12. Contando 6 espaços, chegamos ao 6.','Resposta: 6 horas em ponto.'],'',' h'),
+ ()=>{const n=ri(1,5);return nu(`Qual é a hora inteira, <b>entre 1 e 5 horas</b>, em que os ponteiros formam ${30*n}°?`,n,'Divida o ângulo por 30° para achar quantos espaços há entre os ponteiros.',[`${30*n}° ÷ 30° = ${n} ${n==1?'espaço':'espaços'}`,`Contando ${n} a partir do 12, o ponteiro das horas está no ${n}.`,`Resposta: ${n} h em ponto.`],'',' h')},
+ ()=>{const n=ri(1,5);return nu(`Qual é a hora inteira, <b>entre 7 e 11 horas</b>, em que o menor ângulo entre os ponteiros é ${30*n}°?`,12-n,'Ache os espaços e conte para trás, a partir do 12.',[`${30*n}° ÷ 30° = ${n} ${n==1?'espaço':'espaços'}`,`Contando ${n} para trás a partir do 12: 12 − ${n} = ${12-n}`,`Resposta: ${12-n} h em ponto.`],'',' h')},
+ ()=>{const n=ri(1,5),f=k=>`${k} h e ${12-k} h`;return mc(`Em quais horas inteiras o menor ângulo entre os ponteiros é ${30*n}°?`,f(n),sh([1,2,3,4,5].filter(k=>k!=n)).slice(0,3).map(f),'Há duas respostas: uma de cada lado do 12.',[`${30*n}° ÷ 30° = ${n} ${n==1?'espaço':'espaços'}`,`Para a frente do 12: ${n} h. Para trás: 12 − ${n} = ${12-n} h.`])},
+ ()=>nu('Em qual hora inteira os ponteiros ficam um em cima do outro, formando 0°?',12,'O ponteiro dos minutos está sempre no 12 nas horas inteiras.',['Nas horas inteiras, o ponteiro dos minutos aponta para o 12.','Para formar 0°, o ponteiro das horas também precisa estar no 12.','Resposta: 12 horas.'],'',' h'),
+ ()=>{const n=ri(1,6);return{k:'clock',q:`Mude a hora até os ponteiros formarem um ângulo de ${30*n}°.`,a:30*n,u:' h',rt:n==6?'6 h':`${n} h ou ${12-n} h`,hint:'Cada espaço entre dois números vale 30°.',steps:[`${30*n}° ÷ 30° = ${n} ${n==1?'espaço':'espaços'} entre os ponteiros.`,n==6?'Só às 6 h os ponteiros ficam a 6 espaços.':`Isso acontece às ${n} h e também às ${12-n} h.`],f:''}},
+ ()=>{const h=ri(1,11),a=30*Math.min(h,12-h),t=tipo(a)[0];return mc(`Às ${h==1?'1 hora':h+' horas'} em ponto, o menor ângulo entre os ponteiros é…`,t,['Agudo','Reto','Obtuso','Raso'],'Calcule o ângulo e compare com 90° e 180°.',[`${a/30} × 30° = ${a}°`,`${a}° é um ângulo ${t.toLowerCase()}.`],relogio(h))},
+ ()=>{const h=ri(1,5);return nu(`Às ${h==1?'1 hora':h+' horas'} em ponto, quanto mede o <b>maior</b> ângulo entre os ponteiros?`,360-30*h,'Ache o menor ângulo e veja quanto falta para a volta inteira.',[`Menor ângulo: ${h} × 30° = ${30*h}°`,`Maior ângulo: 360° − ${30*h}° = ${360-30*h}°`],relogio(h))}],
+[()=>{const n=ri(2,9);return nu(`Quantos minutos há em um ângulo de ${n}°?`,60*n,'1° = 60′ (sessenta minutos).',[`${n} × 60 = ${60*n}′`],'','′')},
+ ()=>{const n=ri(2,8);return nu(`Um ângulo mede ${60*n}′. Quanto é isso em graus?`,n,'A cada 60′, você forma 1°.',[`${60*n} ÷ 60 = ${n}°`])},
+ ()=>{const g=ri(1,4),m=ri(10,50,10);return nu(`Escreva ${g}°${m}′ só em minutos.`,g*60+m,'Transforme os graus em minutos e depois some.',[`${g}° = ${g} × 60′ = ${60*g}′`,`${60*g}′ + ${m}′ = ${60*g+m}′`],'','′')},
+ ()=>{const n=ri(2,9);return nu(`Quantos segundos há em ${n}′ (${n} minutos)?`,60*n,'1′ = 60″ (sessenta segundos).',[`${n} × 60 = ${60*n}″`],'','″')},
+ ()=>{const n=ri(1,6);return nu(`Quantos segundos há em um ângulo de ${n}°?`,3600*n,'Vá por etapas: primeiro graus em minutos, depois minutos em segundos.',[`Graus em minutos: ${n} × 60 = ${60*n}′`,`Minutos em segundos: ${60*n} × 60 = ${mil(3600*n)}″`],'','″')},
+ ()=>{const n=ri(1,6);return nu(`Um ângulo mede ${mil(3600*n)}″. Quanto é isso em graus?`,n,'Agora é o caminho de volta: divida por 60 duas vezes.',[`Segundos em minutos: ${mil(3600*n)} ÷ 60 = ${60*n}′`,`Minutos em graus: ${60*n} ÷ 60 = ${n}°`])},
+ ()=>{const m=ri(2,9),k=ri(10,50,5);return nu(`Escreva ${m}′${k}″ só em segundos.`,60*m+k,'Transforme os minutos em segundos e depois some.',[`${m}′ = ${m} × 60″ = ${60*m}″`,`${60*m}″ + ${k}″ = ${60*m+k}″`],'','″')},
+ ()=>{const g=ri(1,3),m=ri(5,50,5),t=3600*g+60*m;return nu(`Escreva ${g}°${m}′ só em segundos.`,t,'Junte tudo em minutos primeiro. Depois multiplique por 60.',[`${g} × 60′ + ${m}′ = ${60*g+m}′`,`${60*g+m} × 60 = ${mil(t)}″`],'','″')},
+ ()=>{const g=ri(1,4),m=ri(5,55,5),t=60*g+m;return mc(`Como se escreve ${t}′ em graus e minutos?`,`${g}°${m}′`,[`${g+1}°${m}′`,`${g}°${60-m==m?m+5:60-m}′`,`${m}°${g}′`],'Divida por 60. O resultado são os graus e o resto são os minutos.',[`${t} ÷ 60 = ${g}, com resto ${m}`,`Então ${t}′ = ${g}°${m}′`])},
+ ()=>mc('Para passar de graus direto para segundos, por quanto multiplicamos?','3.600',['60','360','120'],'São duas multiplicações por 60.',['Graus em minutos: × 60. Minutos em segundos: × 60.','60 × 60 = 3.600'])],
+[()=>{const n=ri(8,82);return nu(`Qual é o complemento de ${n}°?`,90-n,'Complemento é o que falta para 90°.',['Complemento: comece do 90°.',`90° − ${n}° = ${90-n}°`,`Confira: ${n}° + ${90-n}° = 90°`])},
+ ()=>{const n=ri(15,165);return nu(`Qual é o suplemento de ${n}°?`,180-n,'Suplemento é o que falta para 180°.',['Suplemento: comece do 180°.',`180° − ${n}° = ${180-n}°`,`Confira: ${n}° + ${180-n}° = 180°`])},
+ ()=>{const g=ri(15,70),m=ri(5,55,5);return mc(`Qual é o complemento de ${g}°${m}′?`,`${89-g}°${60-m}′`,[`${90-g}°${60-m}′`,`${90-g}°${m}′`,`${179-g}°${60-m}′`],'Escreva 90° como 89°60′ antes de subtrair.',['90° = 89°60′',`Minutos: 60′ − ${m}′ = ${60-m}′`,`Graus: 89° − ${g}° = ${89-g}°`,`Resposta: ${89-g}°${60-m}′`])},
+ ()=>{const g=ri(20,150),m=ri(5,55,5);return mc(`Qual é o suplemento de ${g}°${m}′?`,`${179-g}°${60-m}′`,[`${180-g}°${60-m}′`,`${180-g}°${m}′`,`${178-g}°${60-m}′`],'Escreva 180° como 179°60′ antes de subtrair.',['180° = 179°60′',`Minutos: 60′ − ${m}′ = ${60-m}′`,`Graus: 179° − ${g}° = ${179-g}°`,`Resposta: ${179-g}°${60-m}′`])},
+ ()=>{const n=ri(10,80);return nu(`O complemento de um ângulo mede ${n}°. Quanto mede esse ângulo?`,90-n,'O ângulo e seu complemento somam 90°.',[`ângulo + ${n}° = 90°`,`ângulo = 90° − ${n}° = ${90-n}°`])},
+ ()=>{const n=ri(15,80);return nu(`Calcule o suplemento do complemento de ${n}°.`,90+n,'Faça uma conta de cada vez: primeiro o complemento, depois o suplemento do resultado.',[`Complemento: 90° − ${n}° = ${90-n}°`,`Suplemento: 180° − ${90-n}° = ${90+n}°`])},
+ ()=>{const k=pk([2,3,4,5]),x=180/(k+1);return nu(`O suplemento de um ângulo é ${k} vezes o próprio ângulo. Quanto mede o ângulo?`,x,`Chame o ângulo de x. O suplemento é ${k}x, e os dois somam 180°.`,[`x + ${k}x = 180°`,`${k+1}x = 180°`,`x = 180° ÷ ${k+1} = ${x}°`])},
+ ()=>{const n=ri(95,170);return mc('Qual destes ângulos não tem complemento?',n+'°',[ri(5,40)+'°',ri(41,60)+'°',ri(61,85)+'°'],'O complemento é o que falta para 90°.',[`${n}° já passou de 90°, então não falta nada para completar.`,'Só ângulos de até 90° têm complemento.'])}],
+[()=>{const g=ri(10,60),h=ri(10,60),m=ri(5,30,5),n=ri(5,25,5);return gm(`Calcule ${dm(g*60+m)} + ${dm(h*60+n)}.`,(g+h)*60+m+n,'Some minutos com minutos e graus com graus.',[`Minutos: ${m}′ + ${n}′ = ${m+n}′`,`Graus: ${g}° + ${h}° = ${g+h}°`,`Resposta: ${dm((g+h)*60+m+n)}`])},
+ ...[0,1].map(()=>()=>{const g=ri(10,60),h=ri(10,60),m=ri(35,55,5),n=ri(30,55,5),t=m+n;return gm(`Calcule ${dm(g*60+m)} + ${dm(h*60+n)}.`,(g+h)*60+t,'Se os minutos chegarem a 60 ou mais, troque 60′ por 1°.',[`Minutos: ${m}′ + ${n}′ = ${t}′`,`Graus: ${g}° + ${h}° = ${g+h}°`,`${t}′ = 1° e ${t-60}′`,`Resposta: ${g+h}° + 1° e ${t-60}′ = ${dm((g+h)*60+t)}`])}),
+ ()=>{const g=ri(50,90),h=ri(10,45),m=ri(30,55,5),n=ri(5,25,5);return gm(`Calcule ${dm(g*60+m)} − ${dm(h*60+n)}.`,(g-h)*60+m-n,'Tire minutos de minutos e graus de graus.',[`Minutos: ${m}′ − ${n}′ = ${m-n}′`,`Graus: ${g}° − ${h}° = ${g-h}°`,`Resposta: ${dm((g-h)*60+m-n)}`])},
+ ...[0,1].map(()=>()=>{const g=ri(50,90),h=ri(10,45),m=ri(5,25,5),n=ri(30,55,5);return gm(`Calcule ${dm(g*60+m)} − ${dm(h*60+n)}.`,(g-h)*60+m-n,'Faltam minutos? Empreste 1° e transforme em 60′.',[`De ${m}′ não dá para tirar ${n}′. Empreste 1°: ${dm(g*60+m)} = ${g-1}°${m+60}′`,`Minutos: ${m+60}′ − ${n}′ = ${m+60-n}′`,`Graus: ${g-1}° − ${h}° = ${g-1-h}°`,`Resposta: ${dm((g-h)*60+m-n)}`])}),
+ ()=>{const k=ri(2,4),g=ri(10,30),m=ri(20,50,5),t=k*m,c=Math.floor(t/60);return gm(`Calcule ${k} × ${dm(g*60+m)}.`,k*(g*60+m),'Multiplique os minutos e os graus. Depois arrume os minutos.',[`Minutos: ${k} × ${m}′ = ${t}′`,`Graus: ${k} × ${g}° = ${k*g}°`,...(c?[`${t}′ = ${c}° e ${t%60}′`]:[]),`Resposta: ${dm(k*(g*60+m))}`])},
+ ()=>{const g=2*ri(10,40)+1,m=ri(10,50,10),h=(g-1)/2,x=(60+m)/2;return gm(`Calcule ${dm(g*60+m)} ÷ 2.`,(g*60+m)/2,'Divida os graus. O grau que sobrar vira 60′.',[`Graus: ${g} ÷ 2 = ${h}, e sobra 1°`,`1° = 60′, então ficam 60′ + ${m}′ = ${60+m}′`,`Minutos: ${60+m} ÷ 2 = ${x}′`,`Resposta: ${dm(h*60+x)}`])},
+ ()=>{const g=ri(20,90),m=ri(5,55,5);return gm(`Arrume a medida ${g}°${60+m}′. Os minutos precisam ficar menores que 60.`,(g+1)*60+m,'Cada 60′ formam 1°.',[`${60+m}′ = 60′ + ${m}′ = 1° e ${m}′`,`${g}° + 1° = ${g+1}°`,`Resposta: ${dm((g+1)*60+m)}`])},
+ ()=>{const g=ri(15,35),h=ri(15,35),m=ri(35,55,5),n=ri(30,55,5),t=m+n;return gm(`Um robô girou ${dm(g*60+m)} e depois girou mais ${dm(h*60+n)} para o mesmo lado. Quanto ele girou ao todo?`,(g+h)*60+t,'Junte os dois giros: é uma soma.',[`Minutos: ${m}′ + ${n}′ = ${t}′ = 1° e ${t-60}′`,`Graus: ${g}° + ${h}° + 1° = ${g+h+1}°`,`Resposta: ${dm((g+h)*60+t)}`])}]];
+function sorteia(t,n){const r=[],seen=new Set();let pool=[],k=0;while(r.length<n&&k++<200){if(!pool.length)pool=sh(G[t]);const q=pool.pop()();if(!seen.has(q.q+q.f)){seen.add(q.q+q.f);r.push({...q,t})}}return r}
+/* ---------- lições ---------- */
+const yt=(s,l)=>`<p><a href="https://youtu.be/BTgdAgDLcxI?t=${s}">Ver no vídeo a partir de ${l}</a></p>`,calc=(...a)=>`<ul class="calc">${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+const bl=(h,t,f)=>`<section class="lesson"><div><h2>${h}</h2>${t}</div>${f}</section>`;
+const kind=(d,n,t)=>`<div>${fig({c:d==360?[160,100]:[160,150],R:d==360?80:120,h:d==360?200:180,rays:d==0||d==360?[[0,'']]:[[0,''],[d,'']],arcs:d&&d!=90?[[0,d,'']]:[],sq:d==90?0:null})}<b>${n}</b>${t}</div>`;
+const passos=(...a)=>`<ol class="passos">${a.map(x=>`<li>${x}</li>`).join('')}</ol>`;
+const escada=a=>`<svg viewBox="0 0 320 200" role="img" aria-label="Escada de conversão: graus, minutos e segundos">${a.map((t,i)=>`<rect x="${12+i*100}" y="${24+i*56}" width="96" height="44" rx="10" fill="var(--btn)"/><text x="${60+i*100}" y="${52+i*56}" text-anchor="middle" style="fill:#fff;font-size:19px">${t}</text>`).join('')}${[0,1].map(i=>`<path d="M${112+i*100} ${40+i*56}h46v${32}m-7-8l7 8l7-8" fill="none" stroke="var(--r)" stroke-width="3"/>`+txt([188+i*100,40+i*56],'× 60','var(--r)')).join('')}</svg>`;
+const campos=(id,v,off)=>{const[a='',b='']=String(v??'').split('|'),i=(k,x,l)=>`<input class="gm" id="${k}" inputmode="numeric" autocomplete="off" aria-label="${l}" value="${esc(x)}" ${off?'disabled':''}>`;return `<span class="par">${i(id,a,'Graus')}<b>graus</b></span><span class="par">${i(id+'2',b,'Minutos')}<b>minutos</b></span>`};
+// exercício rápido dentro da lição
+let MQ={};
+const mini=(t,g)=>{const id=`m${t}-${g}`,q=MQ[id]=G[t][g]();return`<div class="lab mini" data-mini="${id}">${miniH(id,q)}</div>`};
+const miniH=(id,q)=>`<h3>Tente agora</h3><p class="q">${q.q}</p>${q.k=='mc'?`<div class="opts">${q.o.map(o=>`<button data-a="mop" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>`:`<div class="row">${q.k=='gm'?campos(id):`<input id="${id}" inputmode="decimal" autocomplete="off" aria-label="Resposta"><b>${q.u}</b>`}<button data-a="mconf">Conferir</button></div>`}<div class="mf" role="status"></div>`;
+function miniOk(b,v){const q=MQ[b.dataset.mini],f=b.querySelector('.mf');if(val(q,v)==null)return;const ok=certo(q,v);b.n=(b.n||0)+1;
+ f.innerHTML=ok||b.n>1?`<div class="fb ${ok?'y':'n'}"><b>${ok?'Isso mesmo!':'A resposta certa é '+resp(q)}</b>${solu(q)}</div><button class="alt" data-a="mnovo">Tentar outro</button>`:`<div class="fb n"><b>Ainda não. Tente mais uma vez.</b><br>Dica: ${q.hint}</div>`;
+ if(ok||b.n>1)b.querySelectorAll('input,[data-a=mconf],[data-a=mop]').forEach(e=>e.disabled=true)}
+app.addEventListener('keydown',e=>{const b=e.target.closest('[data-mini]');if(b&&e.key=='Enter'&&e.target.matches('input')){e.preventDefault();miniOk(b,miniV(b))}});const miniV=b=>[...b.querySelectorAll('input')].map(i=>i.value).join('|');
+const L=[
+{n:'O que é um ângulo',d:'Vértice, semirretas e nome',f:()=>fig({rays:[[0,'B'],[50,'A']],arcs:[[0,50,'']],v:'O'}),h:()=>
+ bl('A região entre duas semirretas',`<p>Duas semirretas saem do mesmo ponto. A região entre elas é o <b>ângulo</b>.</p><p>O ponto de encontro é o <b>vértice</b>. Na figura, o vértice é O, e as semirretas são OA e OB.</p>${yt(15,'0:15')}`,lab('nome'))+
+ bl('O vértice fica no meio do nome','<p>Este ângulo se chama <b>CÔD</b>. As letras das pontas ficam nas pontas do nome. A letra do vértice fica no meio, com acento circunflexo.</p><p>Esticar os riscos não muda o ângulo. O que conta é a <b>abertura</b>.</p>',fig({rays:[[0,'D'],[120,'C']],arcs:[[0,120,'']],v:'O'}))},
+{n:'Tipos de ângulos',d:'Nulo, agudo, reto, obtuso, raso e volta inteira',f:()=>fig({rays:[[0,''],[130,'']],arcs:[[0,130,'']]}),h:()=>
+ `<section><h2>Seis nomes para guardar</h2><p>Compare sempre com o ângulo reto, que forma um L e mede 90°.</p>${yt(76,'1:16')}<div class="kinds">${kind(0,'Nulo','0°')+kind(45,'Agudo','menor que 90°')+kind(90,'Reto','exatamente 90°')+kind(135,'Obtuso','entre 90° e 180°')+kind(180,'Raso','180°, meia volta')+kind(360,'Volta inteira','360°')}</div></section><br>`+
+ bl('Como ler o transferidor','<p>Coloque o centro do transferidor no vértice e o 0° em cima de uma das semirretas.</p><p>Depois veja para qual número a outra semirreta aponta. <b>Arraste a bolinha vermelha</b> e acompanhe a medida.</p>',`<div class="lab" id="tl">${transf(60,false)}<output>60°: agudo</output><input id="tr" type="range" min="0" max="180" value="60" aria-label="Medida do ângulo"></div>`)},
+{n:'Contas com o ângulo reto',d:'Ângulos complementares somam 90°',f:()=>reto([55],['55°','x']),h:()=>
+ bl('O que falta para 90°?',`<p>Se um ângulo reto foi dividido em dois, as partes somam 90°. Elas são <b>complementares</b>.</p><p>Se uma parte mede 62°, para achar a outra é só subtrair:</p>${calc('x + 62° = 90°','x = 90° − 62°','x = 28°')}${yt(373,'6:13')}`,lab('comp'))+
+ bl('Quando o x aparece duas vezes',`<p>Some tudo, iguale a 90° e junte os x:</p>${calc('x + x + 20° = 90°','2x = 90° − 20° = 70°','x = 70° ÷ 2 = 35°')}`,reto([35],['x','x+20°']))},
+{n:'Ângulo raso e volta inteira',d:'Partes que somam 180° ou 360°',f:()=>raso([50],['x','130°']),h:()=>
+ bl('Na linha reta, a soma é 180°','<p>Dois ângulos que juntos formam um ângulo raso são <b>suplementares</b>: somam 180°.</p><p>Quando um cresce, o outro diminui. Mexa na figura e veja que a soma nunca muda.</p>',lab('supl'))+
+ bl('O exercício do vídeo',`${calc('2x + 30° + x = 180°','3x = 180° − 30° = 150°','x = 150° ÷ 3 = 50°')}<p>Para achar AÔB, troque o x por 50°: 2 × 50° + 30° = <b>130°</b>. Confira: 130° + 50° = 180°.</p>${yt(418,'6:58')}`,raso([50],['x','2x+30°']))+
+ '<p class="tip"><b>Atenção ao ver o vídeo:</b> neste exercício, o quadro mostra x = 30°, mas foi um engano de conta. 150 ÷ 3 é 50, então x = 50°. Por isso vale sempre conferir a soma no final.</p>'+
+ bl('Na volta inteira, a soma é 360°',`<p>A volta completa vale dois ângulos rasos. Some as partes conhecidas e veja quanto falta para 360°.</p>${calc('120° + 110° = 230°','x = 360° − 230° = 130°')}`,volta(120,110))},
+{n:'Opostos pelo vértice',d:'Duas retas que se cruzam',f:()=>cruz(50,'50°','','x'),h:()=>
+ bl('De frente, são iguais',`<p>Quando duas retas se cruzam, aparecem quatro ângulos. Os que ficam <b>de frente</b> um para o outro são opostos pelo vértice e têm <b>a mesma medida</b>.</p><p>Mexa nas retas: os pares continuam sempre iguais.</p>${yt(485,'8:05')}`,lab('opv'))+
+ bl('Lado a lado, somam 180°',`<p>Os vizinhos formam uma linha reta. Então, juntos, eles medem 180°.</p>${calc('y = 180° − 40°','y = 140°')}`,cruz(40,'40°','y','40°'))},
+{n:'Ângulos no relógio',d:'De hora em hora, 30°',f:()=>relogio(3),h:()=>
+ bl('Cada hora vale 30°',`<p>A volta completa do relógio tem 360° e está dividida em 12 partes iguais.</p>${calc('360° ÷ 12 = 30°')}<p>Às 4 horas, há 4 espaços entre os ponteiros: 4 × 30° = <b>120°</b>.</p>${yt(522,'8:42')}`,lab('hora'))+
+ bl('Do ângulo para a hora',`<p>Exemplo: qual é a hora inteira em que os ponteiros formam 180°?</p>${passos('Na hora inteira, o ponteiro dos minutos está no 12.','Cada espaço vale 30°. Divida: 180° ÷ 30° = 6 espaços.','Conte 6 espaços a partir do 12: chegamos ao 6.','<b>São 6 horas em ponto</b>')}<p>De 30° a 150° há <b>duas</b> horas possíveis, uma de cada lado do 12. Para 90° são 3 espaços: pode ser 3 h ou 9 h.</p>`,mini(5,7))+
+ bl('E quando são “e meia”?',`<p>O ponteiro das horas também anda! Às 3h30, ele já passou do 3 e está na metade do caminho até o 4.</p>${calc('Horas: 3 × 30° + 15° = 105°','Minutos: 180°','180° − 105° = 75°')}`,relogio(3,30))},
+{n:'Converter graus, minutos e segundos',d:'Multiplicar ou dividir por 60',f:()=>escada(['1°','60′','3.600″']),h:()=>
+ bl('O grau dividido em partes',`<p>Para medidas bem pequenas, dividimos o grau. Cada grau tem 60 minutos, e cada minuto tem 60 segundos.</p>${calc('1° = 60′','1′ = 60″','1° = 60 × 60 = 3.600″')}<p>Descendo a escada, multiplique por 60. Subindo, divida por 60.</p>${yt(571,'9:31')}`,lab('conv'))+
+ bl('Graus em minutos',`<p>Exemplo: quantos minutos há em 4°?</p>${passos('Cada grau tem 60′.','Multiplique os graus por 60.','4 × 60 = 240.','<b>4° = 240′</b>')}<p>Com 2°30′, transforme só os graus e some o resto: 2 × 60′ + 30′ = <b>150′</b>.</p>`,mini(6,0))+
+ bl('Graus em segundos',`<p>Exemplo: quantos segundos há em 2°?</p>${passos('Passe os graus para minutos: 2 × 60 = 120′.','Passe os minutos para segundos: 120 × 60 = 7.200″.','<b>2° = 7.200″</b>')}<p>Atalho: multiplique direto por 3.600. Veja: 2 × 3.600 = 7.200.</p>`,mini(6,4))+
+ bl('O caminho de volta',`<p>Exemplo: quanto é 135′ em graus e minutos?</p>${passos('Divida por 60: 135 ÷ 60 = 2, e sobram 15.','O resultado são os graus: 2°.','O resto são os minutos: 15′.','<b>135′ = 2°15′</b>')}<p>De segundos para graus, divida por 60 duas vezes.</p>`,mini(6,5))},
+{n:'Complemento e suplemento',d:'Quanto falta para 90° e para 180°',f:()=>raso([40,90],['40°','','']),h:()=>
+ bl('Um falta para 90°, o outro para 180°',`<p>O <b>complemento</b> é o que falta para chegar a 90°. O <b>suplemento</b> é o que falta para chegar a 180°.</p><p>Para não trocar: <b>C</b> de complemento e de <b>canto</b> (90°). <b>S</b> de suplemento e de <b>semicírculo</b> (180°).</p>`,lab('cs'))+
+ bl('Como achar o complemento',`<p>Exemplo: qual é o complemento de 35°?</p>${passos('Comece do 90°.','Subtraia o ângulo: 90° − 35° = 55°.','Confira: 35° + 55° = 90°.','<b>O complemento de 35° é 55°</b>')}<p>Um ângulo maior que 90° não tem complemento.</p>`,mini(7,0))+
+ bl('Como achar o suplemento',`<p>Exemplo: qual é o suplemento de 110°?</p>${passos('Comece do 180°.','Subtraia o ângulo: 180° − 110° = 70°.','Confira: 110° + 70° = 180°.','<b>O suplemento de 110° é 70°</b>')}`,mini(7,1))+
+ bl('Quando o ângulo tem minutos',`<p>Exemplo: qual é o complemento de 25°40′?</p>${passos('Empreste 1 grau: 90° = 89°60′.','Subtraia os minutos: 60′ − 40′ = 20′.','Subtraia os graus: 89° − 25° = 64°.','<b>O complemento é 64°20′</b>')}<p>Para o suplemento, é igual, mas comece de 180° = 179°60′.</p>`,mini(7,2))},
+{n:'Contas com graus e minutos',d:'Somar, subtrair, multiplicar e dividir',f:()=>`<svg viewBox="0 0 320 200" role="img" aria-label="32°40′ mais 15°25′">${[['32°40′',60],['+ 15°25′',105],['48°05′',165]].map(([t,y],i)=>`<text x="250" y="${y}" text-anchor="end" style="font:700 40px Kalam,cursive;fill:var(--${i==2?'r':'b'})">${t}</text>`).join('')}<path d="M70 122H256" stroke="currentColor" stroke-width="4"/></svg>`,h:()=>
+ bl('Somar',`<p>Exemplo: 32°40′ + 15°25′</p>${passos('Some os minutos: 40′ + 25′ = 65′.','Some os graus: 32° + 15° = 47°.','Deu 47°65′, mas 65′ passou de 60′. Troque 60′ por 1°: 65′ = 1° e 5′.','Junte o grau novo: 47° + 1° = 48°.','<b>32°40′ + 15°25′ = 48°05′</b>')}`,mini(8,1))+
+ bl('Subtrair',`<p>Exemplo: 50°20′ − 18°45′</p>${passos('De 20′ não dá para tirar 45′.','Empreste 1° e transforme em 60′: 50°20′ = 49°80′.','Minutos: 80′ − 45′ = 35′.','Graus: 49° − 18° = 31°.','<b>50°20′ − 18°45′ = 31°35′</b>')}`,mini(8,4))+
+ bl('Multiplicar',`<p>Exemplo: 3 × 15°25′</p>${passos('Minutos: 3 × 25′ = 75′.','Graus: 3 × 15° = 45°.','75′ = 1° e 15′. Junte: 45° + 1° = 46°.','<b>3 × 15°25′ = 46°15′</b>')}`,mini(8,6))+
+ bl('Dividir',`<p>Exemplo: 45°30′ ÷ 2</p>${passos('Graus: 45 ÷ 2 = 22, e sobra 1°.','O 1° que sobrou vira 60′: 60′ + 30′ = 90′.','Minutos: 90 ÷ 2 = 45′.','<b>45°30′ ÷ 2 = 22°45′</b>')}`,mini(8,7))}];
+/* ---------- estado ---------- */
+const KEY='angulos-na-lousa-v1';let S={name:'',best:{},ex:{},miss:{},rec:0,log:[],run:null,ask:false};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const nota=n=>n.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1});
+const val=(q,v)=>{if(v==null||v==='')return null;if(q.k=='mc')return v;if(q.k=='gm'){const[a,b]=String(v).split('|').map(x=>x.replace(/\D/g,''));return a||b?(+a)+'|'+(+b):null}const s=String(v).replace(q.u==' h'?/[:h].*$/i:/$^/,'').replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.').replace(/[^\d.]/g,'');return s===''?null:Number(s)};
+const certo=(q,v)=>{v=val(q,v);return v!=null&&(q.k=='clock'?30*Math.min(v%12,12-v%12)===q.a:q.k=='mc'||q.k=='gm'?v===q.a:Math.abs(v-q.a)<=(q.k=='build'?2:1e-9))};
+const mostra=(q,v)=>{v=val(q,v);return v==null?'em branco':q.k=='mc'?esc(v):q.k=='gm'?legm(v):mil(v)+q.u};
+const fracos=()=>Object.keys(S.miss).filter(k=>S.miss[k]>0).sort((a,b)=>S.miss[b]-S.miss[a]).slice(0,3).map(Number);
+const go=h=>{if(location.hash=='#'+h)render();else location.hash=h};
+function start(mode,t){let qs;if(mode=='prova')qs=L.flatMap((_,i)=>sorteia(i,3));else if(mode=='fraco'){const f=fracos();if(!f.length)return go('inicio');qs=sh(f.flatMap(i=>sorteia(i,Math.ceil(8/f.length)))).slice(0,8)}else qs=sorteia(t,mode=='teste'?6:8);
+ S.run={mode,t,qs,i:0,ans:[],st:[],end:false};S.ask=false;save();go('atividade')}
+const treino=r=>r.mode=='ex'||r.mode=='fraco';
+const titulo=r=>r.mode=='prova'?'Prova final':r.mode=='fraco'?'Treino dos pontos fracos':`${r.mode=='teste'?'Teste':'Exercícios'}: ${L[r.t].n}`;
+function confete(){const d=document.createElement('div');d.className='conf';d.innerHTML=Array.from({length:60},()=>`<i style="left:${ri(0,100)}%;background:${pk(['#ffdd3c','#e8334a','#5c78ff','#fff'])};animation-delay:${ri(0,900)}ms"></i>`).join('');document.body.append(d);setTimeout(()=>d.remove(),3600)}
+/* ---------- telas ---------- */
+let hv=60;
+function inicio(){const r=S.run&&!S.run.end?S.run:null,f=fracos(),nx=L.findIndex((_,i)=>(S.best[i]??0)<7);
+ app.innerHTML=`<section class="band hero"><div><div><h1>Gire a semirreta e descubra o ângulo</h1><div class="read" aria-live="polite"><b id="hd"></b><span id="hn"></span></div><p id="ht"></p>
+ <div class="row">${r?`<a class="btn" href="#atividade">Continuar: ${titulo(r)}</a>`:nx<0?'<a class="btn" href="#prova">Fazer a prova final</a>':`<a class="btn" href="#licao-${nx+1}">Ir para a lição ${nx+1}</a>`}<a class="btn alt" href="#desafio">Jogar o desafio</a></div></div>
+ <div id="hg">${transf(hv,true)}<input id="hr" type="range" min="0" max="360" value="${hv}" aria-label="Medida do ângulo em graus"></div></div></section>
+ <section class="band"><div><h2>Nove lições, uma de cada vez</h2><ol class="path">${L.map((l,i)=>`<li><a href="#licao-${i+1}">${l.f()}<h3>${i+1}. ${l.n}</h3><p>${l.d}</p><small>${estrelas(nEst(S.best[i]))}${S.best[i]!=null?`Nota ${nota(S.best[i])}`:S.ex[i]!=null?'Falta o teste':'Começar'}</small></a></li>`).join('')}</ol></div></section>
+ <section class="band tint"><div class="duo"><div><h2>Treino dos pontos fracos</h2><p>${f.length?`O app percebeu que você errou mais em: <b>${f.map(i=>L[i].n.toLowerCase()).join('; ')}</b>. Treine só isso.`:'Quando você errar alguma questão, o app monta aqui um treino só com os assuntos difíceis para você.'}</p>${f.length?'<button data-a="fraco">Treinar agora</button>':''}</div>
+ <div><h2>Prova final</h2><p>27 questões sobre tudo o que você estudou, com nota de 0 a 10 e correção completa.${S.best.p!=null?` Sua melhor nota: <b>${nota(S.best.p)}</b>.`:''}</p><a class="btn" href="#prova">Ver a prova</a></div></div></section>`;
+ const up=d=>{hv=d;const t=tipo(d);$('#hd').textContent=d+'°';$('#hn').textContent=t[0];$('#ht').textContent=t[1]};up(hv);girar($('#hg'),hv,true,up)}
+function licao(i){const l=L[i];app.innerHTML=`<div class="band"><div><h1>${i+1}. ${l.n}</h1>${l.h()}</div></div>
+ <section class="band tint"><div><h2>Agora é com você</h2><p>Nos exercícios você recebe dicas e vê a solução. No teste, a nota sai no final.</p><div class="row"><button data-a="ex" data-t="${i}">Fazer 8 exercícios</button><button class="alt" data-a="teste" data-t="${i}">Fazer o teste (6 questões)</button>${i<L.length-1?`<a href="#licao-${i+2}">Ir para a lição ${i+2}</a>`:'<a href="#prova">Ir para a prova final</a>'}</div></div></section>`;
+ const b=$('#tl');if(b)girar(b,60,false,d=>b.querySelector('output').textContent=`${d}°: ${tipo(d)[0].toLowerCase()}`)}
+function prova(){app.innerHTML=`<section class="band hero"><div><div><h1>Prova final</h1><p>São 27 questões, três de cada lição. Você pode pular, voltar e mudar a resposta. A nota de 0 a 10 aparece quando você entregar, junto com a correção.</p><p>Tenha papel e lápis por perto. Não há limite de tempo.</p><div class="row"><button data-a="prova">Começar a prova</button>${S.run&&!S.run.end&&S.run.mode=='prova'?'<a class="btn alt" href="#atividade">Continuar a prova aberta</a>':''}</div></div>${transf(100,true).replace('class="h"','')}</div></section>`}
+const solu=q=>`<ol>${q.steps.map(s=>`<li>${s}</li>`).join('')}</ol>`;
+const legm=v=>{const[a,b]=v.split('|');return`${a}°${b.padStart(2,'0')}′`},resp=q=>q.rt?q.rt:q.k=='mc'?q.a:q.k=='gm'?legm(q.a):mil(q.a)+q.u;
+function atividade(){const r=S.run;if(!r)return go('inicio');if(r.end)return fim();
+ const q=r.qs[r.i],v=r.ans[r.i],ex=treino(r),st=r.st[r.i]||{},last=r.i==r.qs.length-1,done=ex&&st.done;
+ const c=q.k=='mc'?`<div class="opts" role="group" aria-label="Alternativas">${q.o.map(o=>`<button data-a="op" data-v="${esc(o)}" aria-pressed="${v===o}" ${done?'disabled':''}>${esc(o)}</button>`).join('')}</div>`:
+  q.k=='clock'?`<div class="lab" id="ck" style="margin-bottom:18px"><div>${relogio(v??12)}</div><output>${v??12} h</output><input id="cr" type="range" min="1" max="12" value="${v??12}" aria-label="Hora do relógio" ${done?'disabled':''}></div>`:
+  q.k=='gm'?`<div class="row" style="margin-bottom:18px"><b>Resposta:</b>${campos('num',v,done)}</div>`:
+  q.k=='num'?`<div class="row" style="margin-bottom:18px"><label for="num"><b>Resposta:</b></label><input id="num" inputmode="decimal" autocomplete="off" value="${esc(v??'')}" ${done?'disabled':''}><b>${q.u}</b></div>`:
+  `<div id="bg">${transf(v??0,false,'prot')}<input id="br" type="range" min="0" max="180" value="${v??0}" aria-label="Medida do ângulo" ${done?'style="display:none"':''}></div>`;
+ const fb=!ex?'':done?`<div class="fb ${st.ok?'y':'n'}" role="status"><b>${st.ok?pk(['Isso mesmo!','Muito bem!','Acertou!']):'A resposta certa é '+resp(q)}</b>${solu(q)}</div>`:st.tries?`<div class="fb n" role="status"><b>Ainda não. Tente mais uma vez.</b><br>Dica: ${q.hint}</div>`:st.hint?`<div class="fb y" role="status"><b>Dica</b><br>${q.hint}</div>`:'';
+ const falta=r.qs.filter((q,i)=>val(q,r.ans[i])==null).length;
+ app.innerHTML=`<div class="band"><div class="work"><h3>${titulo(r)}</h3>${ex?`<p>Exercício ${r.i+1} de ${r.qs.length}</p><div class="prog"><i style="width:${(r.i+(done?1:0))/r.qs.length*100}%"></i></div>`:
+ `<div class="dots" role="group" aria-label="Questões">${r.qs.map((q,i)=>`<button data-a="ir" data-v="${i}" class="${val(q,r.ans[i])!=null?'has':''}" ${i==r.i?'aria-current="true"':''} aria-label="Questão ${i+1}">${i+1}</button>`).join('')}</div>`}
+ <p class="q">${q.q}</p>${q.f.replace('class="h"','')}${c}${fb}<div class="row">${ex?done?`<button data-a="prox">${last?'Ver resultado':'Próximo exercício'}</button>`:`<button data-a="conf">Conferir</button>${st.hint||st.tries?'':'<button class="alt" data-a="dica">Quero uma dica</button>'}`:
+ `${r.i?'<button class="alt" data-a="ant">Voltar</button>':''}${last?'':'<button data-a="prox">Próxima</button>'}<button class="${last?'':'alt'}" data-a="entregar">Entregar</button>`}</div>
+ ${S.ask?`<div class="fb n" role="alert"><b>${falta==0?'Entregar agora?':falta==1?'Falta 1 questão.':`Faltam ${falta} questões.`}</b><p>${falta?'Questão em branco conta como errada.':'Depois de entregar, não dá para mudar.'}</p><div class="row"><button data-a="sim">${falta?'Entregar mesmo assim':'Entregar'}</button><button class="alt" data-a="nao">Continuar respondendo</button></div></div>`:''}</div></div>`;
+ if(q.k=='build'&&!done)girar($('#bg'),v??0,false,d=>{r.ans[r.i]=d;save()});
+ $('#cr')?.addEventListener('input',e=>{const h=+e.target.value;r.ans[r.i]=h;save();$('#ck div').innerHTML=relogio(h);$('#ck output').textContent=h+' h'});
+ const n=$('#num'),n2=$('#num2');if(n){for(const e of[n,n2])e?.addEventListener('input',()=>{r.ans[r.i]=n2?n.value+'|'+n2.value:n.value;save()});for(const x of[n,n2])x?.addEventListener('keydown',e=>{if(e.key=='Enter'){e.preventDefault();if(x==n&&n2&&!n2.value)n2.focus();else act(ex?'conf':last?'entregar':'prox')}});if(!done&&matchMedia('(pointer:fine)').matches)n.focus({preventScroll:true})}}
+function encerra(){const r=S.run,ex=treino(r);r.ok=r.qs.map((q,i)=>ex?!!(r.st[i]||{}).ok&&!(r.st[i]||{}).tries:certo(q,r.ans[i]));r.hits=r.ok.filter(Boolean).length;r.end=true;S.ask=false;
+ r.qs.forEach((q,i)=>S.miss[q.t]=Math.max(0,(S.miss[q.t]||0)+(r.ok[i]?-1:2)));
+ if(r.mode=='ex')S.ex[r.t]=Math.max(S.ex[r.t]||0,r.hits);
+ if(!ex){r.nota=Math.round(r.hits/r.qs.length*100)/10;const k=r.mode=='prova'?'p':r.t;S.best[k]=Math.max(S.best[k]??0,r.nota);S.log.unshift({d:new Date().toLocaleDateString('pt-BR'),n:titulo(r),g:r.nota,h:r.hits,q:r.qs.length})}
+ save();render();if(r.hits/r.qs.length>=.7)confete()}
+function fim(){const r=S.run,ex=treino(r),pc=r.hits/r.qs.length,nm=S.name?', '+esc(S.name):'';
+ const msg=pc==1?`Perfeito${nm}! Você acertou tudo.`:pc>=.7?`Muito bem${nm}! Você já domina quase tudo.`:pc>=.5?`Bom caminho${nm}. Revise o que errou e tente de novo.`:`Ainda dá para melhorar${nm}. Volte à lição com calma e refaça.`;
+ const tp=r.mode=='prova'?L.map((l,i)=>{const a=r.ok.filter((_,j)=>r.qs[j].t==i);return{i,n:l.n,h:a.filter(Boolean).length,q:a.length}}):[],w=tp.filter(t=>t.h<t.q).sort((a,b)=>a.h-b.h)[0];
+ const bt=r.mode=='fraco'?'<button data-a="fraco">Treinar mais</button><a class="btn alt" href="#inicio">Voltar às lições</a>':r.mode=='ex'?`<button data-a="teste" data-t="${r.t}">Fazer o teste</button><button class="alt" data-a="ex" data-t="${r.t}">Mais 8 exercícios</button>`:`<button data-a="${r.mode}" data-t="${r.t??0}">Refazer com questões novas</button>${r.mode=='teste'?pc<.7?`<a class="btn alt" href="#licao-${r.t+1}">Revisar a lição</a>`:r.t<L.length-1?`<a class="btn alt" href="#licao-${r.t+2}">Próxima lição</a>`:'<a class="btn alt" href="#prova">Prova final</a>':w?`<a class="btn alt" href="#licao-${w.i+1}">Revisar a lição ${w.i+1}</a>`:''}`;
+ app.innerHTML=`<section class="band hero"><div><div><h1>${titulo(r)}</h1><p>${msg}</p><p>${r.hits} de ${r.qs.length} ${ex?'certos na primeira tentativa':'questões certas'}.</p><div class="row">${bt}</div></div><div style="text-align:center">${ex?'':'<b>Sua nota</b>'}<div class="grade">${ex?r.hits+'/'+r.qs.length:nota(r.nota)}</div></div></div></section>
+ <div class="band"><div class="work">${tp.length?`<h2>Acertos por lição</h2>${tp.map(t=>`<div class="bar"><a href="#licao-${t.i+1}">${t.n}</a><div class="prog"><i style="width:${t.h/t.q*100}%"></i></div><b>${t.h}/${t.q}</b></div>`).join('')}<br>`:''}<h2>Correção</h2>${r.qs.map((q,i)=>`<details ${r.ok[i]?'':'open'}><summary><b class="${r.ok[i]?'y0':'n0'}">${i+1}. ${r.ok[i]?'Certa':ex?'Precisou de ajuda':'Errada'}</b>${q.q}</summary>${q.f}<p>${ex?'':`Sua resposta: <b>${mostra(q,r.ans[i])}</b>. `}Resposta certa: <b>${resp(q)}</b>.</p>${solu(q)}</details>`).join('')}</div></div>`}
+/* ---------- desafio de 60 segundos ---------- */
+let J=null;
+function desafio(){clearInterval(J?.tm);J=null;app.innerHTML=`<section class="band hero"><div><div><h1>Desafio de 60 segundos</h1><p>Aparece um ângulo e você diz se ele é agudo, reto, obtuso ou raso. Acertos seguidos valem mais: a partir do terceiro, cada um dá 2 pontos. Errou? A sequência volta ao zero.</p><p>Seu recorde: <b>${S.rec} pontos</b></p><button data-a="jogar">Começar</button></div>${transf(135,true).replace('class="h"','')}</div></section>`}
+function jogar(){clearInterval(J?.tm);J={p:0,s:0,n:0,c:0,fim:Date.now()+60000};
+ app.innerHTML=`<div class="band"><div class="work game"><div class="score"><span id="gp">0 pontos</span><span id="gt">60 s</span></div><div class="prog"><i id="gb" style="width:100%"></i></div><div id="gf"></div><p id="gm" role="status">Que ângulo é este?</p><div class="opts">${['Agudo','Reto','Obtuso','Raso'].map(t=>`<button data-a="chute" data-v="${t}">${t}</button>`).join('')}</div></div></div>`;
+ novo();J.tm=setInterval(()=>{if(!J||!$('#gt'))return clearInterval(J?.tm);const s=Math.max(0,J.fim-Date.now());$('#gt').textContent=Math.ceil(s/1000)+' s';$('#gb').style.width=s/600+'%';if(!s)fimJogo()},200)}
+function novo(){const t=pk(['Agudo','Agudo','Reto','Obtuso','Obtuso','Raso'].filter((x,_,a)=>x!=J.t||x=='Agudo'||x=='Obtuso')),w=t=='Agudo'?ri(20,76):t=='Reto'?90:t=='Obtuso'?ri(104,160):180,a=ri(0,359);J.t=t;
+ $('#gf').innerHTML=fig({c:[160,110],R:88,h:220,rays:[[a,''],[a+w,'']],arcs:[[a,a+w,'']]})}
+function chute(v){if(!J||Date.now()>=J.fim)return;J.n++;const ok=v==J.t;if(ok){J.c++;J.s++;J.p+=J.s>=3?2:1}else J.s=0;
+ $('#gp').textContent=J.p+(J.p==1?' ponto':' pontos');$('#gm').textContent=ok?J.s>=3?`Certo! ${J.s} seguidos, vale 2 pontos`:'Certo!':`Era ${J.t.toLowerCase()}`;$('#gf').className=ok?'flash-y':'flash-n';novo()}
+function fimJogo(){clearInterval(J.tm);const rec=J.p>S.rec;if(rec)S.rec=J.p;save();
+ app.innerHTML=`<section class="band hero"><div><div><h1>${rec?'Novo recorde!':'Tempo esgotado'}</h1><p>Você acertou ${J.c} de ${J.n} ângulos. Seu recorde é ${S.rec} pontos.</p><div class="row"><button data-a="jogar">Jogar de novo</button><a class="btn alt" href="#licao-2">Revisar os tipos</a></div></div><div style="text-align:center"><b>Pontos</b><div class="grade">${J.p}</div></div></div></section>`;J=null;if(rec)confete()}
+/* ---------- boletim ---------- */
+function boletim(){const t=[...L.map((l,i)=>[`Teste ${i+1}: ${l.n}`,S.best[i]]),['Prova final',S.best.p]];
+ app.innerHTML=`<div class="band"><div class="work"><h1>Boletim</h1><p class="row"><label for="nome"><b>Nome do aluno</b></label><input id="nome" maxlength="40" autocomplete="off" value="${esc(S.name)}"></p><h2>Melhores notas</h2>${t.map(([n,g])=>`<div class="bar"><span>${n}</span><div class="prog"><i style="width:${(g||0)*10}%"></i></div><b>${g==null?'–':nota(g)}</b></div>`).join('')}<br>
+ <h2>Histórico</h2>${S.log.length?`<table><thead><tr><th>Data</th><th>Atividade</th><th>Acertos</th><th>Nota</th></tr></thead><tbody>${S.log.map(l=>`<tr><td>${esc(l.d)}</td><td>${esc(l.n)}</td><td>${+l.h}/${+l.q}</td><td>${nota(+l.g)}</td></tr>`).join('')}</tbody></table>`:'<p>Nenhum teste entregue ainda. As notas aparecem aqui assim que você entregar o primeiro.</p>'}
+ <p style="margin-top:20px">As notas ficam guardadas só neste navegador. Para enviar ao professor ou à família, copie o boletim.</p><div class="row"><button data-a="copiar">Copiar boletim</button><span id="cp" role="status"></span></div></div></div>`;
+ $('#nome').addEventListener('input',e=>{S.name=e.target.value.trim();save()})}
+/* ---------- ações ---------- */
+function act(a,d={}){const r=S.run;
+ if(['ex','teste','prova','fraco'].includes(a))return start(a,+d.t||0);
+ const mb=d.el?.closest('[data-mini]');if(mb){if(a=='mop')miniOk(mb,d.v);if(a=='mconf')miniOk(mb,miniV(mb));if(a=='mnovo'){const id=mb.dataset.mini,[t,g]=id.slice(1).split('-');mb.n=0;mb.innerHTML=miniH(id,MQ[id]=G[t][g]());mb.querySelector('input,button').focus({preventScroll:true})}return}
+ if(a=='jogar')return jogar();if(a=='chute')return chute(d.v);
+ if(a=='copiar'){const s=`Boletim de ângulos${S.name?' de '+S.name:''}\n`+(S.log.map(l=>`${l.d} - ${l.n}: nota ${nota(l.g)} (${l.h}/${l.q})`).join('\n')||'Nenhuma nota ainda.'),ok=m=>{const e=$('#cp');if(e)e.textContent=m},no=()=>ok('Não deu para copiar neste navegador.');
+  try{navigator.clipboard.writeText(s).then(()=>ok('Copiado!'),no)}catch{no()}return}
+ if(!r||r.end)return;const q=r.qs[r.i],st=r.st[r.i]??={};let top=false;
+ if(a=='op')r.ans[r.i]=d.v;
+ if(a=='dica')st.hint=true;
+ if(a=='conf'){if(st.done||val(q,r.ans[r.i])==null)return;if(certo(q,r.ans[r.i]))st.ok=st.done=true;else{st.tries=(st.tries||0)+1;if(st.tries>1)st.done=true}}
+ if(a=='prox'){if(r.i==r.qs.length-1)return treino(r)?encerra():undefined;r.i++;S.ask=false;top=true}
+ if(a=='ant'){r.i--;S.ask=false;top=true}if(a=='ir'){r.i=+d.v;S.ask=false;top=true}
+ if(a=='entregar')S.ask=true;if(a=='nao')S.ask=false;if(a=='sim')return encerra();
+ save();const y=scrollY;atividade();scrollTo(0,top?0:y);
+ const f=a=='op'?[...document.querySelectorAll('.opts button')].find(b=>b.dataset.v===d.v):a=='conf'&&st.done?$('[data-a=prox]'):a=='entregar'?$('[data-a=sim]'):null;
+ f?.focus({preventScroll:true});if(a=='entregar'||a=='conf')[...document.querySelectorAll('.fb')].pop()?.scrollIntoView({block:'nearest'})}
+app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)act(b.dataset.a,{...b.dataset,el:b})});
+function render(){clearInterval(J?.tm);J=null;const h=location.hash.slice(1)||'inicio',m=h.match(/^licao-([1-9])$/);
+ m?licao(m[1]-1):h=='atividade'?atividade():h=='prova'?prova():h=='desafio'?desafio():h=='boletim'?boletim():inicio();
+ const c=h=='atividade'&&S.run?.mode=='prova'?'prova':['prova','desafio','boletim'].includes(h)?h:'inicio';document.querySelectorAll('[data-n]').forEach(a=>a.dataset.n==c?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)}
+addEventListener('hashchange',render);
+const boot=d=>{try{const o=d?.log?d:JSON.parse(localStorage.getItem(KEY)||'null');if(o)S={...S,...o}}catch{}render()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(boot):boot(hot?.data);
+window.appAngulos={G,certo,estado:()=>S};
+}
+</script></body></html>
